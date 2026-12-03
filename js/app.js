@@ -151,8 +151,8 @@ function drawPlot(el) {
   const s = state.stats;
   renderYearCanvas(canvas, {
     year: s.year, place: s.place, marks: s.marks, daysElapsed: s.daysElapsed,
-    colors: { night: '#0d1430', day: '#cfdcea', lamp: '#ffd06b', ink: '#18203a', future: 'rgba(10,15,36,0.72)' },
-    labelColor: 'rgba(255,240,210,0.66)', font: '500 11px Archivo, system-ui, sans-serif',
+    colors: { night: '#0f1628', day: '#d9dce2', lamp: '#f0915f', ink: '#16213d', future: 'rgba(15,22,40,0.72)' },
+    labelColor: 'rgba(243,240,234,0.62)', font: '500 11px Archivo, system-ui, sans-serif',
   });
 }
 

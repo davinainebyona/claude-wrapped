@@ -13,19 +13,19 @@ const shortDate = (d) => new Date(d).toLocaleDateString(undefined, { day: 'numer
 const monthName = (i) => new Date(2026, i, 1).toLocaleDateString(undefined, { month: 'long' });
 const weekdayName = (i) => new Date(2026, 0, 5 + i).toLocaleDateString(undefined, { weekday: 'long' });
 
-// Two colours that fight a little on every slide. Night is the one exception:
-// its colours come from the plot, dark sky and lamp light.
+// Claude-style orange and warm greys, with dark navy as the accent.
+// Night takes its colours from the plot: dark sky and lamp light.
 export const PALETTES = {
-  cobalt: { bg: '#2433ff', ink: '#f6ff7a', shape: '#ff6ad5' },
-  tomato: { bg: '#ff4a1c', ink: '#1a0b3d', shape: '#ffd2c2' },
-  mint: { bg: '#9bf0c9', ink: '#0b2a1f', shape: '#ff3d6e' },
-  plum: { bg: '#2a0a3a', ink: '#ffb3e6', shape: '#ff7a1a' },
-  lemon: { bg: '#fff04a', ink: '#16161a', shape: '#3d5cff' },
-  night: { bg: '#0a0f24', ink: '#ffd06b', shape: '#ffd06b' },
-  pink: { bg: '#ff4fa3', ink: '#10106b', shape: '#fff04a' },
-  forest: { bg: '#0f5132', ink: '#e8ff6b', shape: '#ff8a5c' },
-  lilac: { bg: '#c9b8ff', ink: '#2a0a3a', shape: '#ff4a1c' },
-  ink: { bg: '#121216', ink: '#f4f1ff', shape: '#f6ff7a' },
+  orange: { bg: '#d97757', ink: '#1f1e1d', shape: '#f5d5c4' },
+  charcoal: { bg: '#1f1e1d', ink: '#f3f0ea', shape: '#d97757' },
+  stone: { bg: '#e4e1db', ink: '#1f1e1d', shape: '#d97757' },
+  navy: { bg: '#16213d', ink: '#f3f0ea', shape: '#d97757' },
+  ember: { bg: '#c2552f', ink: '#fbeee6', shape: '#1f1e1d' },
+  night: { bg: '#0f1628', ink: '#f3f0ea', shape: '#e8875f' },
+  slate: { bg: '#3d3c39', ink: '#f3f0ea', shape: '#e8875f' },
+  graphite: { bg: '#2a2927', ink: '#f5c9b2', shape: '#d97757' },
+  mist: { bg: '#cfccc5', ink: '#16213d', shape: '#c2552f' },
+  deep: { bg: '#121a2e', ink: '#f3f0ea', shape: '#d97757' },
 };
 
 const count = (n, extra = '') => `<span class="count" data-to="${Math.round(n)}"${extra}>${fmt(n)}</span>`;
@@ -40,7 +40,7 @@ export function buildSlides(s, data, years) {
   const yearPicker = years.length > 1
     ? `<label class="picker no-tap" ${rise(3)}><span>Year</span><select data-action="year">${years.map(([y]) => `<option value="${y}"${y === s.year ? ' selected' : ''}>${y}</option>`).join('')}</select></label>`
     : '';
-  add('intro', 'cobalt', `
+  add('intro', 'orange', `
     <div class="shape shape-rings" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="slide-body at-bottom">
       <p class="kicker" ${rise(0)}>${data.sample ? 'Sample year' : 'Your'} ${s.year}</p>
@@ -51,7 +51,7 @@ export function buildSlides(s, data, years) {
 
   // Messages, with the months as a bar skyline behind
   const maxM = Math.max(1, ...s.months);
-  add('messages', 'tomato', `
+  add('messages', 'charcoal', `
     <div class="shape shape-months" aria-hidden="true">${s.months.map((m, i) => `<i style="--h:${(m / maxM).toFixed(3)};--i:${i}"></i>`).join('')}</div>
     <div class="slide-body">
       <p class="kicker" ${rise(0)}>You sent Claude</p>
@@ -64,7 +64,7 @@ export function buildSlides(s, data, years) {
   if (s.aiWords > 0) {
     const pages = s.aiWords / 300;
     const ratio = s.humanWords ? s.aiWords / s.humanWords : 0;
-    add('words', 'lemon', `
+    add('words', 'ember', `
       <div class="shape shape-pages" aria-hidden="true">${Array.from({ length: Math.min(14, Math.max(3, Math.round(Math.log2(pages + 1) * 1.6))) }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div>
       <div class="slide-body">
         <p class="kicker" ${rise(0)}>Claude wrote you</p>
@@ -76,7 +76,7 @@ export function buildSlides(s, data, years) {
 
   // Topics
   if (s.topics.length >= 3) {
-    add('topics', 'mint', `
+    add('topics', 'stone', `
       <div class="slide-body">
         <p class="kicker" ${rise(0)}>Your top topics</p>
         <ol class="ranked big">${s.topics.map((t, i) => `<li ${rise(i + 1)}><span class="rank">${i + 1}</span><span class="name">${esc(t.word)}</span><span class="meta">${t.n} chats</span></li>`).join('')}</ol>
@@ -87,7 +87,7 @@ export function buildSlides(s, data, years) {
   // Number one conversation
   const top = s.topConvs[0];
   if (top) {
-    add('top1', 'plum', `
+    add('top1', 'navy', `
       <div class="shape shape-number" aria-hidden="true">1</div>
       <div class="slide-body at-bottom">
         <p class="kicker" ${rise(0)}>Your top conversation</p>
@@ -99,7 +99,7 @@ export function buildSlides(s, data, years) {
 
   // Top five
   if (s.topConvs.length >= 3) {
-    add('top5', 'pink', `
+    add('top5', 'slate', `
       <div class="slide-body">
         <p class="kicker" ${rise(0)}>Your top conversations</p>
         <ol class="ranked">${s.topConvs.map((c, i) => `<li ${rise(i + 1)}><span class="rank">${i + 1}</span><span class="name">${esc(c.title)}</span><span class="meta">${fmt(c.total)} msgs</span></li>`).join('')}</ol>
@@ -109,7 +109,7 @@ export function buildSlides(s, data, years) {
   // Busiest day
   if (s.busiest && s.busiest.count >= 3) {
     const avg = s.total / Math.max(1, s.activeDays);
-    add('busiest', 'lilac', `
+    add('busiest', 'mist', `
       <div class="shape shape-number date" aria-hidden="true">${s.busiest.date.getDate()}</div>
       <div class="slide-body at-bottom">
         <p class="kicker" ${rise(0)}>Your biggest day</p>
@@ -122,7 +122,7 @@ export function buildSlides(s, data, years) {
   // Clock
   const maxH = Math.max(1, ...s.hours);
   const peak = String(s.peakHour).padStart(2, '0');
-  add('clock', 'forest', `
+  add('clock', 'graphite', `
     <div class="clock" aria-hidden="true">${s.hours.map((n, i) => `<i style="--a:${i * 15}deg;--h:${(n / maxH).toFixed(3)};--i:${i}"${i === s.peakHour ? ' class="peak"' : ''}></i>`).join('')}<b>${peak}</b></div>
     <div class="slide-body at-bottom">
       <p class="kicker" ${rise(0)}>Your Claude hour</p>
@@ -145,7 +145,7 @@ export function buildSlides(s, data, years) {
 
   // Streak
   if (s.streak.len >= 3) {
-    add('streak', 'cobalt', `
+    add('streak', 'orange', `
       <div class="slide-body">
         <p class="kicker" ${rise(0)}>Longest streak</p>
         <p class="giant" ${rise(1)}>${count(s.streak.len)}</p>
@@ -158,7 +158,7 @@ export function buildSlides(s, data, years) {
   // Claude Code
   if (s.code && (s.code.outTok > 0 || s.code.prompts > 0)) {
     const c = s.code;
-    add('code', 'ink', `
+    add('code', 'deep', `
       <div class="slide-body">
         <p class="kicker" ${rise(0)}>In Claude Code</p>
         <p class="giant" ${rise(1)}>${compact.format(c.outTok)}</p>
@@ -169,7 +169,7 @@ export function buildSlides(s, data, years) {
   }
 
   // Personality
-  add('persona', 'pink', `
+  add('persona', 'ember', `
     <div class="shape shape-persona tone-${s.personality.tone}" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="slide-body at-bottom">
       <p class="kicker" ${rise(0)}>Your Claude personality</p>
@@ -178,7 +178,7 @@ export function buildSlides(s, data, years) {
     </div>`);
 
   // Summary
-  add('summary', 'cobalt', `
+  add('summary', 'orange', `
     <div class="summary">
       <div class="summary-card" ${rise(0)}>
         <p class="summary-title">My ${s.year} with Claude</p>

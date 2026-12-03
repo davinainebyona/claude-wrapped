@@ -19,7 +19,7 @@ export async function makeShareImage(s) {
   c.width = W;
   c.height = H;
   const ctx = c.getContext('2d');
-  const p = PALETTES.cobalt;
+  const p = PALETTES.orange;
   const display = (size) => `condensed 800 ${size}px "Archivo", system-ui, sans-serif`;
   const body = (size, weight = 500) => `${weight} ${size}px "Archivo", system-ui, sans-serif`;
 
@@ -51,8 +51,8 @@ export async function makeShareImage(s) {
   ctx.fillRect(80, plotY, W - 160, plotH);
   drawYear(ctx, {
     x: 104, y: plotY + 24, w: W - 208, h: plotH - 48, year: s.year, place: s.place, marks: s.marks,
-    daysElapsed: s.daysElapsed, labels: true, labelColor: 'rgba(255,240,210,0.7)', font: body(20),
-    colors: { night: '#0d1430', day: '#cfdcea', lamp: '#ffd06b', ink: '#18203a', future: 'rgba(10,15,36,0.7)' },
+    daysElapsed: s.daysElapsed, labels: true, labelColor: 'rgba(243,240,234,0.7)', font: body(20),
+    colors: { night: '#0f1628', day: '#d9dce2', lamp: '#f0915f', ink: '#16213d', future: 'rgba(15,22,40,0.7)' },
   });
 
   const colX = [80, 580];
