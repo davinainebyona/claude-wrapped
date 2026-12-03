@@ -2,6 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <!--
+    The browser enforces this, not the page: no fetch, XHR, beacon or websocket
+    can leave (connect-src 'none'), scripts only come from this site, and
+    images, fonts and forms can't be used to smuggle data to another server.
+    Only the Google Fonts stylesheet and font files load from elsewhere, and
+    they never see anything you open here.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; style-src-elem 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Claude Wrapped</title>
   <meta name="description" content="Your year with Claude, told in slides. Load your claude.ai data export and see your top conversations, your biggest day and how much of it happened after dark. Runs entirely in your browser.">
@@ -63,6 +72,7 @@
     <section class="private">
       <h2>Your chats stay on your device</h2>
       <p>There is no server behind this page. Your export is opened by JavaScript in this tab, counted, and drawn into slides. Nothing is uploaded or saved anywhere. Close the tab and it's gone.</p>
+      <p>You don't have to take our word for it. The page carries a Content-Security-Policy that tells your browser to block every outgoing connection, so even if the code tried to send your chats somewhere, the browser would refuse. To check, open your browser's developer tools, go to the Network tab and load your export: no new requests appear.</p>
       <p>No sign-in either: Claude doesn't offer a way for other sites to log into your account, so the export is how your data gets here.</p>
     </section>
 
