@@ -14,8 +14,6 @@ Or press "Try a sample year" to see it with made-up data.
 
 It's a static site with no server and no analytics. The export is read by JavaScript in your browser tab and never uploaded.
 
-The page sets a Content-Security-Policy with `connect-src 'none'`, so the browser itself blocks any attempt to send data out (fetch, XHR, beacons, websockets). Scripts load only from this site, and images, fonts and form submissions are locked down so they can't be used to smuggle data out either. The only outside requests are the Google Fonts stylesheet and font files, which load before you open anything. You can confirm it in your browser's developer tools: the Network tab stays empty while your export is read.
-
 ## Running locally
 
 Any static file server works, for example:
